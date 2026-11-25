@@ -82,6 +82,7 @@ internal enum class PlausibleDestinations(val plausiblePath: String) {
     ITEM_SELECTOR_BACK("item-selector.back"),
     ITEM_SELECTOR_CLOSE("item-selector.close"),
     ITEM_SELECTOR_SEARCH("item-selector.search"),
+    ITEM_SELECTOR_DISPLAY("item-selector.display"),
 
     // ---------------------------------- PAYMENT ----------------------------------------------
     PAYMENT_STARTED("payment.started"),
