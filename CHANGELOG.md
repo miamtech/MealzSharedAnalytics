@@ -1,6 +1,7 @@
 ## 4.17.0
-[FEA] Added `item-selector.display` event with parameters `entry_name`, `items_count` and optional `recipe_id`, `item_ean`, `status`, `item_eans`, `item_ext_ids`
-[FEA] Added optional parameter `index` for `entry.replaced` event (position of the chosen product in the item-selector)
+[FEA] Added `item-selector.display` event with parameters `entry_name`, `items_count` and optional `recipe_id`, `item_ean`, `status`, `index`, `search_term`, `item_ids`, `item_ext_ids`, `item_eans`, `item_base_prices`
+[FEA] `item-selector.display` lists (`item_*`) are comma-separated, in display order, sent by batches of 20
+[FEA] Added optional parameter `index` for `entry.replaced` event (0-based position of the chosen product in the item-selector)
 
 ## 4.16.0
 [FEA] Added optional parameter `index`for `entry.added`, `entry.deleted` and `product.show` events
