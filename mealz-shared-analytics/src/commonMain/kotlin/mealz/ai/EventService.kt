@@ -103,7 +103,7 @@ object EventService : EventSender {
         PlausibleDestinations.ENTRY_DELETE.plausiblePath to propsOf(PlatformList("entry_name", "item_id", "ext_item_id", "item_ean", "product_quantity"), PlatformList("recipe_id")),
         PlausibleDestinations.ENTRY_DELETED.plausiblePath to propsOf(PlatformList("entry_name", "item_id", "ext_item_id", "item_ean", "product_quantity"), PlatformList("recipe_id", "product_base_price", "index")),
         PlausibleDestinations.ENTRY_REPLACE.plausiblePath to propsOf(PlatformList("entry_name", "product_quantity"), PlatformList("item_id", "ext_item_id", "item_ean", "recipe_id", "status")),
-        PlausibleDestinations.ENTRY_REPLACED.plausiblePath to propsOf(PlatformList("entry_name", "new_item_id", "new_item_ext_id", "new_item_ean"), PlatformList("old_item_id", "old_item_ext_id", "old_item_ean", "product_quantity", "search_term", "recipe_id")),
+        PlausibleDestinations.ENTRY_REPLACED.plausiblePath to propsOf(PlatformList("entry_name", "new_item_id", "new_item_ext_id", "new_item_ean"), PlatformList("old_item_id", "old_item_ext_id", "old_item_ean", "product_quantity", "search_term", "recipe_id", "index")),
         PlausibleDestinations.ENTRY_CHANGE_QUANTITY.plausiblePath to propsOf(PlatformList("entry_name", "item_id", "ext_item_id", "item_ean", "product_quantity"), PlatformList("recipe_id")),
         PlausibleDestinations.ENTRY_IGNORE.plausiblePath to propsOf(PlatformList("entry_name", "item_id", "ext_item_id", "item_ean", "product_quantity"), PlatformList("recipe_id")),
         PlausibleDestinations.PRODUCT_SHOW.plausiblePath to propsOf(PlatformList("entry_name", "item_id", "ext_item_id", "item_ean", "product_base_price", "recipe_id"), PlatformList("index")),
@@ -112,6 +112,10 @@ object EventService : EventSender {
         PlausibleDestinations.ITEM_SELECTOR_BACK.plausiblePath to propsOf(PlatformList("recipe_id"), PlatformList()),
         PlausibleDestinations.ITEM_SELECTOR_CLOSE.plausiblePath to propsOf(PlatformList("recipe_id"), PlatformList()),
         PlausibleDestinations.ITEM_SELECTOR_SEARCH.plausiblePath to propsOf(PlatformList("search_term"), PlatformList("old_item_id", "old_item_ext_id", "old_item_ean", "recipe_id")),
+        // Substitutes shown in the item selector, sent by batches of 20: item_* are comma-separated lists in display order,
+        // index is the 0-based position of the batch's first product, search_term is set when the list comes from a search,
+        // item_ean is the entry's current product and status the basket entry status (as on entry.replace)
+        PlausibleDestinations.ITEM_SELECTOR_DISPLAY.plausiblePath to propsOf(PlatformList("entry_name", "items_count"), PlatformList("recipe_id", "item_ean", "status", "index", "search_term", "item_ids", "item_ext_ids", "item_eans", "item_base_prices")),
 
         // ---------------------------------- PAYMENT ----------------------------------------------
         PlausibleDestinations.PAYMENT_STARTED.plausiblePath to propsOf(PlatformList("basket_id", "miam_amount", "total_amount", "pos_id", "pos_name", "recipe_count", "miam_products"), PlatformList("total_products", "client_order_id")),
