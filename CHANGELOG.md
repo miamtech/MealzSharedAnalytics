@@ -1,5 +1,5 @@
 ## 5.0.0
-[BRK] JS (web) no longer sends events to Plausible: only to mealz-analytics (BigQuery). Android and iOS still send to both
+[BRK] JS, Android and iOS no longer send events to Plausible: only to mealz-analytics (BigQuery)
 
 ## 4.17.0
 [FEA] Added `item-selector.display` event with parameters `entry_name`, `items_count` and optional `recipe_id`, `item_ean`, `status`, `index`, `search_term`, `item_ids`, `item_ext_ids`, `item_eans`, `item_base_prices`
