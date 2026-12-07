@@ -19,7 +19,6 @@ actual object SharedAnalytics : AbstractSharedAnalytics() {
             keepalive = true
         )
         window.fetch(analyticsUrl, init)
-        window.fetch(PLAUSIBLE_URL, init)
     }
 
     actual fun sendPlausibleRequest(plausiblePath: String, path: String, journey: String, plausibleProps: PlatformMap<String, String?>) {
