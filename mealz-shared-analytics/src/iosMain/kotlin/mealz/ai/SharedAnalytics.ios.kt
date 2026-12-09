@@ -55,17 +55,12 @@ actual object SharedAnalytics : AbstractSharedAnalytics() {
 
     override fun sendRequest(event: PlausibleEvent) {
         val analyticsUrl = getAnalyticsUrl()
-        LogHandler.info("Will send event $event to $PLAUSIBLE_URL and $analyticsUrl")
+        LogHandler.info("Will send event $event to $analyticsUrl")
         val block: HttpRequestBuilder.() -> Unit = {
             contentType(ContentType.Application.Json)
             setBody(plausibleEventToJson(event))
         }
         coroutineScope.launch {
-            try {
-                httpClient.post(PLAUSIBLE_URL, block)
-            } catch (e: Exception) {
-                LogHandler.error("Failed to send Plausible request: ${e.message}")
-            }
             try {
                 httpClient.post(analyticsUrl, block)
             } catch (e: Exception) {

@@ -94,7 +94,6 @@ abstract class AbstractSharedAnalytics {
     }
 
     companion object {
-        internal const val PLAUSIBLE_URL: String = "https://plausible.io/api/event"
         private val VALID_PATH_PARTS = PlatformList(
             "",
             "basket",
